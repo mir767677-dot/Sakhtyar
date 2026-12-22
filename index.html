@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ساخت‌یار | دستیار ساختمان</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial;
+background:#f2f4f7;
+color:#202938;
+}
+header{
+background:#173b57;
+color:white;
+padding:25px 20px;
+border-radius:0 0 25px 25px;
+}
+header h1{margin:0;font-size:27px}
+header p{color:#d5e5ef;font-size:13px}
+main{padding:18px;max-width:600px;margin:auto}
+.welcome{
+background:white;padding:20px;border-radius:18px;
+margin-bottom:18px;
+}
+.welcome h2{margin-top:0;color:#173b57}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+background:white;padding:18px 12px;
+border-radius:16px;text-align:center;
+box-shadow:0 3px 12px #00000008;
+}
+.card .emoji{font-size:30px}
+.card h3{font-size:14px}
+button{
+background:#e99b32;color:#172c3b;
+border:0;border-radius:10px;
+padding:12px;width:100%;
+font-weight:bold;font-size:14px;
+}
+.calculator{
+display:none;background:white;padding:20px;
+border-radius:18px;margin-top:18px;
+}
+.calculator h3{color:#173b57}
+input{
+width:100%;padding:13px;margin:7px 0 14px;
+border:1px solid #ccd3da;border-radius:9px;
+font-size:16px;
+}
+.result{
+background:#e8f3f9;padding:15px;
+border-radius:10px;margin-top:14px;
+font-weight:bold;color:#173b57;
+}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏗 ساخت‌یار</h1>
+<p>دستیار هوشمند صنعت ساختمان</p>
+</header>
+
+<main>
+<div class="welcome">
+<h2>به ساخت‌یار خوش آمدید</h2>
+<p>ابزارهای کاربردی ساختمان، همیشه همراه شما.</p>
+</div>
+
+<h3>ابزارهای محاسباتی</h3>
+
+<div class="grid">
+<div class="card">
+<div class="emoji">🧱</div>
+<h3>محاسبه حجم بتن</h3>
+<button onclick="showCalc('concrete')">شروع محاسبه</button>
+</div>
+
+<div class="card">
+<div class="emoji">📐</div>
+<h3>متراژ دیوار</h3>
+<button onclick="showCalc('wall')">شروع محاسبه</button>
+</div>
+
+<div class="card">
+<div class="emoji">◻️</div>
+<h3>کاشی و سرامیک</h3>
+<button onclick="showCalc('tile')">شروع محاسبه</button>
+</div>
+</div>
+
+<div class="calculator" id="concrete">
+<h3>محاسبه حجم بتن</h3>
+<label>طول (متر)</label>
+<input id="cl" type="number" step="any">
+<label>عرض (متر)</label>
+<input id="cw" type="number" step="any">
+<label>ضخامت (متر)</label>
+<input id="ch" type="number" step="any">
+<button onclick="calculateConcrete()">محاسبه حجم</button>
+<div class="result" id="cr">نتیجه اینجا نمایش داده می‌شود.</div>
+</div>
+
+<div class="calculator" id="wall">
+<h3>محاسبه متراژ دیوار</h3>
+<label>طول دیوار (متر)</label>
+<input id="wl" type="number" step="any">
+<label>ارتفاع دیوار (متر)</label>
+<input id="wh" type="number" step="any">
+<button onclick="calculateWall()">محاسبه متراژ</button>
+<div class="result" id="wr">نتیجه اینجا نمایش داده می‌شود.</div>
+</div>
+
+<div class="calculator" id="tile">
+<h3>محاسبه تعداد کاشی</h3>
+<label>مساحت سطح (متر مربع)</label>
+<input id="ta" type="number" step="any">
+<label>طول کاشی (سانتی‌متر)</label>
+<input id="tl" type="number" step="any">
+<label>عرض کاشی (سانتی‌متر)</label>
+<input id="tw" type="number" step="any">
+<button onclick="calculateTile()">محاسبه تعداد</button>
+<div class="result" id="tr">نتیجه اینجا نمایش داده می‌شود.</div>
+</div>
+
+</main>
+
+<footer>ساخت‌یار © ۱۴۰۵ | نسخه آزمایشی</footer>
+
+<script>
+function showCalc(id){
+document.querySelectorAll('.calculator').forEach(x=>x.style.display='none');
+document.getElementById(id).style.display='block';
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function val(id){return Number(document.getElementById(id).value)}
+function valid(...v){return v.every(x=>Number.isFinite(x)&&x>0)}
+function calculateConcrete(){
+let l=val('cl'),w=val('cw'),h=val('ch');
+document.getElementById('cr').innerText=
+valid(l,w,h)?'حجم بتن: '+(l*w*h).toFixed(3)+' متر مکعب':'لطفاً اعداد معتبر وارد کنید.';
+}
+function calculateWall(){
+let l=val('wl'),h=val('wh');
+document.getElementById('wr').innerText=
+valid(l,h)?'مساحت دیوار: '+(l*h).toFixed(2)+' متر مربع':'لطفاً اعداد معتبر وارد کنید.';
+}
+function calculateTile(){
+let a=val('ta'),l=val('tl'),w=val('tw');
+document.getElementById('tr').innerText=
+valid(a,l,w)?'تعداد تقریبی کاشی: '+Math.ceil(a/(l*w/10000))+' عدد':'لطفاً اعداد معتبر وارد کنید.';
+}
+</script>
+</body>
+</html>
